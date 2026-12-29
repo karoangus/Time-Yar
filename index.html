@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2563eb">
+<title>زمان‌یار مطالعه</title>
+<style>
+  /* ==========================================================
+     زمان‌یار مطالعه — استایل‌ها (سبک مینیمال، راست‌به‌چپ، موبایل‌فرندلی)
+     ========================================================== */
+  :root{
+    --bg:#f5f6f8; --card:#ffffff; --ink:#1f2937; --muted:#6b7280;
+    --line:#e5e7eb; --accent:#2563eb; --teal:#0d9488;
+    --danger:#dc2626; --amber:#d97706; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink); line-height:1.7;
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:0 16px}
+
+  /* ---------- سربرگ ---------- */
+  .app-header{background:var(--card);border-bottom:1px solid var(--line)}
+  .header-in{padding:18px 16px 12px}
+  .header-in h1{margin:0;font-size:1.4rem}
+  .header-in .sub{margin:4px 0 0;color:var(--muted);font-size:.85rem}
+
+  /* ---------- تب‌ها ---------- */
+  .tabs{
+    position:sticky;top:0;z-index:20;
+    background:var(--card);border-bottom:1px solid var(--line);
+  }
+  .tabs-in{display:flex;gap:6px;overflow-x:auto;padding:8px 16px}
+  .tab{
+    flex:0 0 auto;padding:8px 14px;border-radius:999px;border:1px solid transparent;
+    background:transparent;color:var(--muted);font:inherit;font-size:.9rem;
+    cursor:pointer;white-space:nowrap;
+  }
+  .tab.active{background:var(--ink);color:#fff}
+
+  /* ---------- چیدمان اصلی ---------- */
+  main{padding-bottom:64px}
+  .tab-panel{display:none}
+  .tab-panel.active{display:block}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px;margin:16px 0;box-shadow:0 1px 3px rgba(16,24,40,.05);
+  }
+  .card h2{margin:0 0 4px;font-size:1.05rem}
+  .sub-title{font-size:1rem;margin:18px 0 8px}
+  .hint{font-size:.8rem;color:var(--muted);margin:2px 0 10px}
+  .muted{color:var(--muted)} .small{font-size:.8rem}
+
+  /* ---------- کارت‌های آمار ---------- */
+  .chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+  .chip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .chip .k{color:var(--muted);font-size:.78rem}
+  .chip .v{font-weight:700;font-size:.95rem;margin-top:2px}
+
+  /* ---------- فرم‌ها ---------- */
+  label{display:block;margin:10px 0;font-size:.88rem}
+  input,select,textarea{
+    width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;
+    font:inherit;background:#fff;color:var(--ink);
+  }
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+  textarea{resize:vertical}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 12px}
+  .check{display:flex;align-items:center;gap:8px}
+  .check input{width:auto}
+  .radio-row{display:flex;gap:8px}
+  .radio{position:relative;margin:0}
+  .radio input{position:absolute;opacity:0;inset:0;cursor:pointer}
+  .radio span{
+    display:block;padding:10px 18px;border:1px solid var(--line);
+    border-radius:10px;cursor:pointer;font-size:.88rem;
+  }
+  .radio input:checked + span{background:var(--accent);border-color:var(--accent);color:#fff}
+  .hidden{display:none}
+
+  /* ---------- دکمه‌ها ---------- */
+  .btn{
+    display:inline-block;padding:10px 18px;border-radius:10px;font:inherit;
+    border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;
+  }
+  .btn:hover{filter:brightness(.97)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.danger{color:var(--danger);border-color:var(--danger)}
+  .btn.ghost{background:transparent}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .btn.small{padding:4px 10px;font-size:.78rem}
+  .link{
+    background:none;border:none;color:var(--accent);cursor:pointer;
+    font-size:.75rem;padding:0;text-decoration:underline;
+  }
+
+  /* ---------- جدول ---------- */
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:.83rem}
+  th,td{padding:8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+  th{color:var(--muted);font-weight:600;white-space:nowrap}
+  .cell-clamp{max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .empty{text-align:center;color:var(--muted);padding:18px}
+  .over{color:var(--danger)} .ok{color:var(--teal)}
+  .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.72rem;white-space:nowrap}
+  .badge.study{background:#dbeafe;color:#1d4ed8}
+  .badge.test{background:#ccfbf1;color:#0f766e}
+  .badge.warn{background:#fee2e2;color:#b91c1c}
+
+  /* ---------- پیشنهادها و بازده ---------- */
+  .suggest-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+  .suggest{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fafbfc}
+  .subj-title{font-weight:700;margin-bottom:6px}
+  .srow{font-size:.85rem;margin:4px 0}
+  .yield-row{margin:10px 0}
+  .yhead{display:flex;justify-content:space-between;font-size:.88rem}
+  .ybar{height:8px;background:#eef0f3;border-radius:999px;overflow:hidden;margin-top:4px}
+  .ybar i{display:block;height:100%;border-radius:999px;transition:width .3s}
+
+  /* ---------- نمودارها ---------- */
+  canvas.chart{width:100%;display:block}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.78rem;color:var(--muted);margin:6px 0 4px}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:4px;vertical-align:middle}
+
+  /* ---------- تایمر ---------- */
+  .timer-card{text-align:center}
+  .timer-display{
+    font-size:clamp(3rem,13vw,5rem);font-weight:800;
+    font-variant-numeric:tabular-nums;letter-spacing:2px;line-height:1.2;
+  }
+  .progress{height:10px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin:12px 0}
+  #timerBar{height:100%;width:0;background:var(--accent);transition:width .25s}
+  .timer-status{color:var(--muted);min-height:1.6em;font-size:.9rem}
+  .timer-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+
+  /* ---------- درس‌ها ---------- */
+  .inline-form{display:flex;gap:8px}
+  .inline-form input{flex:1;min-width:0}
+  .subj-item{
+    display:flex;align-items:center;gap:8px;
+    border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:8px 0;
+  }
+  .subj-name{flex:1;font-weight:600;min-width:0}
+  .edit-input{flex:1;min-width:0}
+
+  /* ---------- گزارش هفتگی ---------- */
+  .wrow{display:grid;grid-template-columns:100px 1fr 110px;gap:8px;align-items:center;margin:6px 0;font-size:.9rem}
+  .wbar{height:10px;background:#eef0f3;border-radius:999px;overflow:hidden}
+  .wbar i{display:block;height:100%;background:var(--accent);border-radius:999px}
+  .wval{text-align:left;color:var(--muted);font-size:.78rem}
+
+  /* ---------- مودال و توست ---------- */
+  .overlay{
+    position:fixed;inset:0;background:rgba(15,23,42,.45);
+    display:none;align-items:center;justify-content:center;padding:16px;z-index:50;
+  }
+  .overlay.open{display:flex}
+  .modal{background:#fff;border-radius:14px;max-width:430px;width:100%;padding:20px}
+  .modal h3{margin:0 0 8px;font-size:1.05rem}
+  .modal p{margin:0;font-size:.9rem;color:var(--muted)}
+  .modal-btns{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+  .toast{
+    position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(16px);
+    background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;
+    font-size:.85rem;opacity:0;pointer-events:none;transition:.25s;z-index:60;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (max-width:600px){
+    .header-in h1{font-size:1.2rem}
+    .card{padding:14px}
+    .wrow{grid-template-columns:84px 1fr 92px}
+  }
+</style>
+</head>
+<body>
+
+<!-- سربرگ برنامه -->
+<header class="app-header">
+  <div class="wrap header-in">
+    <h1>📚 زمان‌یار مطالعه</h1>
+    <p class="sub">ثبت بلوک‌های مطالعه و تست، تایمر ۶۰ دقیقه‌ای و پیشنهاد زمان بلوک بعدی بر اساس تاریخچه</p>
+  </div>
+</header>
+
+<!-- ناوبری اصلی -->
+<nav class="tabs">
+  <div class="wrap tabs-in" id="tabs">
+    <button class="tab active" data-tab="dashboard">📊 داشبورد</button>
+    <button class="tab" data-tab="log">📝 ثبت لاگ</button>
+    <button class="tab" data-tab="timer">⏱️ تایمر</button>
+    <button class="tab" data-tab="weekly">📅 گزارش هفتگی</button>
+    <button class="tab" data-tab="subjects">🗂️ درس‌ها</button>
+    <button class="tab" data-tab="backup">💾 پشتیبان‌گیری</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ================= داشبورد ================= -->
+  <section class="tab-panel active" id="tab-dashboard">
+    <div class="chips" id="statChips"></div>
+
+    <div class="card">
+      <h2>زمان پیشنهادی بلوک بعدی</h2>
+      <p class="hint">میانگین ۳ جلسهٔ آخرِ هر (درس + نوع بلوک) × ۱٫۲ — اگر کمتر از ۳ جلسه باشد، «داده کافی نیست» نمایش داده می‌شود.</p>
+      <div class="suggest-grid" id="suggestList"></div>
+    </div>
+
+    <div class="card">
+      <h2>مجموع زمان مطالعه و تست به تفکیک درس</h2>
+      <div class="legend">
+        <span><i class="dot" style="background:#2563eb"></i>مطالعه</span>
+        <span><i class="dot" style="background:#0d9488"></i>تست</span>
+      </div>
+      <canvas class="chart" id="chartTotals"></canvas>
+    </div>
+
+    <div class="card">
+      <h2>مقایسهٔ برنامه‌ریزی‌شده و واقعی (۸ بلوک اخیر)</h2>
+      <div class="legend">
+        <span><i class="dot" style="background:#cbd5e1"></i>برنامه‌ریزی‌شده</span>
+        <span><i class="dot" style="background:#0d9488"></i>واقعی</span>
+        <span><i class="dot" style="background:#dc2626"></i>واقعی بیش‌ازبرنامه</span>
+      </div>
+      <canvas class="chart" id="chartPlan"></canvas>
+    </div>
+
+    <div class="card">
+      <h2>میانگین بازده تست به تفکیک درس</h2>
+      <p class="hint">میانگین «درصد درست» لاگ‌های نوع تست</p>
+      <div id="yieldList"></div>
+    </div>
+
+    <div class="card">
+      <h2>۱۰ لاگ آخر</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>شروع</th><th>درس</th><th>نوع</th><th>واقعی (دقیقه)</th>
+              <th>برنامه (دقیقه)</th><th>تفاوت</th><th>خروجی بلوک</th>
+              <th>تست / درصد</th><th>یادداشت</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="logTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ثبت لاگ ================= -->
+  <section class="tab-panel" id="tab-log">
+    <div class="card">
+      <h2>ثبت بلوک مطالعه / تست</h2>
+      <p class="hint">بلوک‌های مطالعه و تست جدا ثبت می‌شوند تا پیشنهاد زمان به‌صورت تفکیک‌شده محاسبه شود.</p>
+      <form id="logForm">
+        <div class="grid">
+          <label>درس
+            <select id="fSubject" required></select>
+          </label>
+          <label>نوع بلوک
+            <div class="radio-row">
+              <label class="radio"><input type="radio" name="blockType" value="study" checked><span>📖 مطالعه</span></label>
+              <label class="radio"><input type="radio" name="blockType" value="test"><span>✍️ تست</span></label>
+            </div>
+          </label>
+          <label>مدت واقعی (دقیقه)
+            <input type="number" id="fActual" min="1" max="600" required placeholder="مثلاً ۴۵">
+          </label>
+          <label>زمان برنامه‌ریزی‌شده (دقیقه)
+            <input type="number" id="fPlanned" min="0" max="600" placeholder="مثلاً ۶۰">
+          </label>
+          <label>تاریخ و ساعت شروع
+            <input type="datetime-local" id="fStart" required>
+          </label>
+          <label class="test-only hidden">تعداد تست زده‌شده
+            <input type="number" id="fTestCount" min="0" max="2000" placeholder="مثلاً ۱۰">
+          </label>
+          <label class="test-only hidden">درصد درست (۰ تا ۱۰۰)
+            <input type="number" id="fAccuracy" min="0" max="100" placeholder="مثلاً ۸۰">
+          </label>
+        </div>
+        <label>خروجی بلوک
+          <input type="text" id="fOutput" placeholder="مثلاً: ۳ صفحه + ۵ سؤال بازیابی یا ۱۰ تست + تحلیل">
+        </label>
+        <label class="check">
+          <input type="checkbox" id="fUnfinished"> کار ناتمام ماند
+        </label>
+        <label>یادداشت اختیاری
+          <textarea id="fNote" rows="2" placeholder="اختیاری"></textarea>
+        </label>
+        <button class="btn primary" type="submit">ثبت لاگ</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= تایمر ================= -->
+  <section class="tab-panel" id="tab-timer">
+    <div class="card timer-card">
+      <h2>تایمر بلوک ۶۰ دقیقه‌ای</h2>
+      <div class="timer-display" id="timerDisplay">۶۰:۰۰</div>
+      <div class="progress"><div id="timerBar"></div></div>
+      <div class="timer-status" id="timerStatus">آمادهٔ شروع</div>
+      <div class="timer-btns">
+        <button class="btn primary" id="btnTimerStart">▶ شروع بلوک</button>
+        <button class="btn" id="btnTimerFinish" disabled>⏹ پایان بلوک</button>
+        <button class="btn ghost" id="btnTimerReset">↺ تنظیم مجدد</button>
+      </div>
+      <p class="hint">در پایان ۶۰ دقیقه هشدار دریافت می‌کنید و بلوک قطع می‌شود؛ در صورت ناتمام ماندن کار، آن را در فرم لاگ ثبت کنید.</p>
+    </div>
+  </section>
+
+  <!-- ================= گزارش هفتگی ================= -->
+  <section class="tab-panel" id="tab-weekly">
+    <div class="card">
+      <h2>گزارش هفتهٔ جاری</h2>
+      <p class="hint" id="weekRange"></p>
+      <div id="weeklyBody"></div>
+    </div>
+  </section>
+
+  <!-- ================= درس‌ها ================= -->
+  <section class="tab-panel" id="tab-subjects">
+    <div class="card">
+      <h2>مدیریت درس‌ها</h2>
+      <p class="hint">نام درس را بنویسید و Enter بزنید. با حذف درس، تمام لاگ‌های آن نیز حذف می‌شوند.</p>
+      <form class="inline-form" id="subjectForm">
+        <input type="text" id="newSubject" placeholder="نام درس جدید" maxlength="60">
+        <button class="btn primary" type="submit">افزودن</button>
+      </form>
+      <div id="subjectList"></div>
+    </div>
+  </section>
+
+  <!-- ================= پشتیبان‌گیری ================= -->
+  <section class="tab-panel" id="tab-backup">
+    <div class="card">
+      <h2>ورودی و خروجی JSON</h2>
+      <p class="hint">برای پشتیبان‌گیری، فایل JSON را در جای امنی نگه دارید. هنگام ورودی، داده‌های فعلی با فایل جایگزین می‌شود.</p>
+      <p class="small muted" id="backupInfo"></p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+        <button class="btn primary" id="btnExport">⬇ دریافت خروجی JSON</button>
+        <label class="btn" style="margin:0">⬆ ورود از فایل JSON
+          <input type="file" id="fileImport" accept="application/json,.json" class="hidden">
+        </label>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- مودال هشدار -->
+<div class="overlay" id="modalOverlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <h3 id="modalTitle"></h3>
+    <p id="modalBody"></p>
+    <div class="modal-btns" id="modalButtons"></div>
+  </div>
+</div>
+
+<!-- پیام لحظه‌ای -->
+<div class="toast" id="toast"></div>
+
+<noscript><p style="text-align:center;padding:20px">این برنامه به JavaScript نیاز دارد.</p></noscript>
+
+<script>
+'use strict';
+
+/* ============================================================
+ * زمان‌یار مطالعه — اسکریپت اصلی
+ * همهٔ داده‌ها در localStorage با کلید نسخه‌بندی‌شده نگهداری می‌شوند.
+ * نمودارها با Canvas و بدون هیچ کتابخانهٔ خارجی رسم می‌شوند.
+ * ============================================================ */
+
+/* ------------------ ثابت‌ها ------------------ */
+const STORAGE_KEY    = 'studyTimer_v1'; // کلید نسخه‌بندی‌شدهٔ ذخیره‌سازی
+const DATA_VERSION   = 1;                // نسخهٔ ساختار داده
+const TIMER_MINUTES  = 60;               // مدت بلوک تایمر (دقیقه)
+const SUGGEST_WINDOW = 3;                // تعداد جلسات اخیر برای میانگین
+const SUGGEST_FACTOR = 1.2;              // ضریب پیشنهاد
+const DEFAULT_SUBJECTS = ['تاریخ','جغرافیا','اقتصاد','جامعه‌شناسی','منطق','روان‌شناسی','ریاضی','فارسی','عربی','انگلیسی'];
+const TYPE_LABEL = { study:'مطالعه', test:'تست' };
+
+/* ------------------ ابزارهای کمکی ------------------ */
+const $  = (sel, root) => (root || document).querySelector(sel);
+const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+
+// ساخت شناسهٔ یکتا برای لاگ‌ها
+function uid(){
+  return 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+}
+
+// نمایش اعداد با ارقام فارسی
+function faNum(n){
+  return Number(n).toLocaleString('fa-IR');
+}
+
+// تبدیل ارقام لاتین به فارسی (برای تایمر)
+function faDigits(str){
+  const fa = '۰۱۲۳۴۵۶۷۸۹';
+  return String(str).replace(/[0-9]/g, d => fa[+d]);
+}
+
+// قالب‌بندی تاریخ و ساعت به تقویم شمسی
+function faDate(iso, opts){
+  try{
+    return new Intl.DateTimeFormat('fa-IR', opts || { dateStyle:'medium', timeStyle:'short' })
+      .format(new Date(iso));
+  }catch(e){
+    return new Date(iso).toLocaleString();
+  }
+}
+
+// قالب‌بندی مدت زمان به شکل خوانا
+function fmtDuration(min){
+  min = Math.round(min || 0);
+  if(min < 60) return faNum(min) + ' دقیقه';
+  const h = Math.floor(min / 60), m = min % 60;
+  return m ? `${faNum(h)} ساعت و ${faNum(m)} دقیقه` : `${faNum(h)} ساعت`;
+}
+
+// جلوگیری از XSS هنگام درج متن کاربر در DOM
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+  }[c]));
+}
+
+// مقدار پیش‌فرض فیلد datetime-local (به‌صورت محلی)
+function toLocalInputValue(d){
+  d = d || new Date();
+  const p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+/* ------------------ ذخیره‌سازی ------------------ */
+// ساختار داده: { version, subjects:[...], logs:[{id, subject, type, actualMin, plannedMin, output, testCount, accuracy, startAt, note, unfinished, createdAt}] }
+function seedData(){
+  return { version: DATA_VERSION, subjects: DEFAULT_SUBJECTS.slice(), logs: [] };
+}
+
+function loadData(){
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if(!raw) return seedData();
+  try{
+    const d = JSON.parse(raw);
+    if(!d || d.version !== DATA_VERSION || !Array.isArray(d.subjects) || !Array.isArray(d.logs)){
+      throw new Error('ساختار داده نامعتبر است');
+    }
+    return d;
+  }catch(e){
+    console.error('خطا در خواندن داده‌ها:', e);
+    return seedData();
+  }
+}
+
+function saveData(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+let data = loadData();   // وضعیت دادهٔ برنامه
+let activeTab = 'dashboard';
+
+/* ------------------ محاسبات آماری ------------------ */
+// مجموع دقایق یک نوع بلوک برای یک درس
+function minutesBySubjectType(subject, type){
+  return data.logs
+    .filter(l => l.subject === subject && l.type === type)
+    .reduce((s, l) => s + (+l.actualMin || 0), 0);
+}
+
+// میانگین درصد درست تست یک درس (یا null اگر داده‌ای نباشد)
+function yieldBySubject(subject){
+  const t = data.logs.filter(l => l.subject === subject && l.type === 'test' && l.accuracy != null);
+  if(!t.length) return null;
+  return t.reduce((s, l) => s + (+l.accuracy || 0), 0) / t.length;
+}
+
+// زمان پیشنهادی بلوک بعدی: میانگین ۳ جلسهٔ آخر × ۱٫۲ (به دقیقه، گردشده)
+function suggestMinutes(subject, type){
+  const recent = data.logs
+    .filter(l => l.subject === subject && l.type === type)
+    .sort((a, b) => new Date(b.startAt) - new Date(a.startAt))
+    .slice(0, SUGGEST_WINDOW);
+  if(recent.length < SUGGEST_WINDOW) return null; // داده کافی نیست
+  const avg = recent.reduce((s, l) => s + (+l.actualMin || 0), 0) / recent.length;
+  return Math.round(avg * SUGGEST_FACTOR);
+}
+
+// آغاز هفتهٔ جاری (شنبه ساعت ۰۰:۰۰)
+function getWeekStart(){
+  const d = new Date();
+  d.setHours(0, 0, 0, 0);
+  const daysSinceSaturday = (d.getDay() + 1) % 7; // شنبه = ۰
+  d.setDate(d.getDate() - daysSinceSaturday);
+  return d;
+}
+
+/* ------------------ رندر: داشبورد ------------------ */
+function renderChips(){
+  const study = data.logs.filter(l => l.type === 'study').reduce((s, l) => s + (+l.actualMin || 0), 0);
+  const test  = data.logs.filter(l => l.type === 'test').reduce((s, l) => s + (+l.actualMin || 0), 0);
+  const yields = data.logs.filter(l => l.type === 'test' && l.accuracy != null).map(l => +l.accuracy);
+  const avgY = yields.length ? Math.round(yields.reduce((a, b) => a + b, 0) / yields.length) : null;
+  $('#statChips').innerHTML = `
+    <div class="chip"><div class="k">مطالعهٔ کل</div><div class="v">${fmtDuration(study)}</div></div>
+    <div class="chip"><div class="k">تست کل</div><div class="v">${fmtDuration(test)}</div></div>
+    <div class="chip"><div class="k">تعداد بلوک‌ها</div><div class="v">${faNum(data.logs.length)}</div></div>
+    <div class="chip"><div class="k">میانگین بازدهٔ تست</div><div class="v">${avgY == null ? '—' : faNum(avgY) + '٪'}</div></div>`;
+}
+
+function renderSuggest(){
+  const box = $('#suggestList');
+  box.innerHTML = '';
+  data.subjects.forEach(s => {
+    const st = suggestMinutes(s, 'study');
+    const te = suggestMinutes(s, 'test');
+    const item = (val, type) => val == null
+      ? '<span class="muted small">داده کافی نیست</span>'
+      : `<b>${faNum(val)} دقیقه</b> <button class="link" data-subj="${esc(s)}" data-type="${type}" data-min="${val}">ثبت با این زمان</button>`;
+    const div = document.createElement('div');
+    div.className = 'suggest';
+    div.innerHTML = `
+      <div class="subj-title">${esc(s)}</div>
+      <div class="srow">📖 بلوک مطالعه: ${item(st, 'study')}</div>
+      <div class="srow">✍️ بلوک تست: ${item(te, 'test')}</div>`;
+    box.appendChild(div);
+  });
+  box.querySelectorAll('button.link').forEach(b => {
+    b.onclick = () => prefillFromSuggestion(b.dataset.subj, b.dataset.type, +b.dataset.min);
+  });
+}
+
+function renderYields(){
+  const box = $('#yieldList');
+  box.innerHTML = '';
+  data.subjects.forEach(s => {
+    const y = yieldBySubject(s);
+    const color = y == null ? '#e5e7eb' : (y < 50 ? '#dc2626' : y < 75 ? '#d97706' : '#0d9488');
+    const div = document.createElement('div');
+    div.className = 'yield-row';
+    div.innerHTML = `
+      <div class="yhead"><span>${esc(s)}</span><span>${y == null ? '—' : faNum(Math.round(y)) + '٪'}</span></div>
+      <div class="ybar"><i style="width:${y == null ? 0 : y}%;background:${color}"></i></div>`;
+    box.appendChild(div);
+  });
+}
+
+function renderLogTable(){
+  const tbody = $('#logTableBody');
+  const logs = data.logs.slice().sort((a, b) => new Date(b.startAt) - new Date(a.startAt)).slice(0, 10);
+  if(!logs.length){
+    tbody.innerHTML = '<tr><td colspan="10" class="empty">هنوز لاگی ثبت نشده است</td></tr>';
+    return;
+  }
+  tbody.innerHTML = logs.map(l => {
+    const diff = (l.plannedMin == null) ? null : Math.round(l.actualMin - l.plannedMin);
+    const testCol = l.type === 'test'
+      ? `${faNum(l.testCount != null ? l.testCount : 0)} تست${l.accuracy != null ? ' · ' + faNum(l.accuracy) + '٪' : ''}`
+      : '—';
+    return `<tr>
+      <td>${faDate(l.startAt, { month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' })}</td>
+      <td>${esc(l.subject)}</td>
+      <td><span class="badge ${l.type}">${TYPE_LABEL[l.type]}</span>${l.unfinished ? ' <span class="badge warn">ناتمام</span>' : ''}</td>
+      <td>${faNum(l.actualMin)}</td>
+      <td>${l.plannedMin == null ? '—' : faNum(l.plannedMin)}</td>
+      <td class="${diff == null ? '' : (diff > 0 ? 'over' : 'ok')}">${diff == null ? '—' : (diff > 0 ? '+' + faNum(diff) : faNum(diff))}</td>
+      <td class="cell-clamp" title="${esc(l.output)}">${esc(l.output) || '—'}</td>
+      <td>${testCol}</td>
+      <td class="cell-clamp" title="${esc(l.note)}">${esc(l.note) || '—'}</td>
+      <td><button class="btn small danger" data-del="${l.id}">حذف</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function renderDashboard(){
+  renderChips();
+  renderSuggest();
+  renderTotalsChart();
+  renderPlanChart();
+  renderYields();
+  renderLogTable();
+}
+
+/* ------------------ نمودارهای Canvas ------------------ */
+// کوتاه کردن متن برچسب در عرض مشخص
+function truncate(ctx, text, maxW){
+  if(ctx.measureText(text).width <= maxW) return text;
+  let t = String(text);
+  while(t.length > 1 && ctx.measureText(t + '…').width > maxW) t = t.slice(0, -1);
+  return t + '…';
+}
+
+// رسم مستطیل گرد (برای میله‌ها)
+function roundRect(ctx, x, y, w, h, r){
+  r = Math.min(r, h / 2, w / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+// نمایش پیام خالی بودن نمودار
+function drawEmpty(canvas, msg){
+  const dpr = window.devicePixelRatio || 1;
+  const W = canvas.clientWidth;
+  if(W < 40) return;
+  const H = 110;
+  canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+  canvas.style.height = H + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+  ctx.font = '13px system-ui, Tahoma, sans-serif';
+  ctx.fillStyle = '#9ca3af';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(msg, W / 2, H / 2);
+}
+
+// رسم نمودار میله‌ای افقی راست‌به‌چپ
+// rows: [{ label:String, bars:[{value:Number, color:String}] }]
+function drawBarChart(canvas, rows){
+  const dpr = window.devicePixelRatio || 1;
+  const W = canvas.clientWidth;
+  if(W < 40) return;
+
+  const labelW = 92, valueW = 34, pad = 8, rowH = 30, barH = 8, gap = 4;
+  const H = pad * 2 + rows.length * rowH;
+  canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+  canvas.style.height = H + 'px';
+
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, W, H);
+  ctx.font = '12px system-ui, Tahoma, sans-serif';
+  ctx.textBaseline = 'middle';
+
+  const maxV = Math.max(1, ...rows.flatMap(r => r.bars.map(b => +b.value || 0)));
+  const areaW = W - labelW - valueW - pad * 2;
+
+  rows.forEach((row, i) => {
+    const yTop = pad + i * rowH;
+    const cy = yTop + rowH / 2;
+
+    // برچسب در سمت راست
+    ctx.fillStyle = '#374151';
+    ctx.textAlign = 'right';
+    ctx.fillText(truncate(ctx, row.label, labelW - 6), W - pad, cy);
+
+    // میله‌ها از راست به چپ کشیده می‌شوند
+    const x0 = W - pad - labelW;
+    const n = row.bars.length;
+    const blockH = n * barH + (n - 1) * gap;
+    row.bars.forEach((b, j) => {
+      const y = cy - blockH / 2 + j * (barH + gap);
+      const w = Math.max((+b.value || 0) > 0 ? 2 : 0, ((+b.value || 0) / maxV) * areaW);
+      ctx.fillStyle = b.color;
+      roundRect(ctx, x0 - w, y, w, barH, 4);
+      ctx.fill();
+      // مقدار در ابتدای (انتهای چپ) میله
+      ctx.fillStyle = '#6b7280';
+      ctx.textAlign = 'right';
+      ctx.fillText(faNum(+b.value || 0), x0 - w - 4, y + barH / 2);
+    });
+  });
+}
+
+// نمودار مجموع مطالعه و تست هر درس
+function renderTotalsChart(){
+  const canvas = $('#chartTotals');
+  const rows = data.subjects.map(s => ({
+    label: s,
+    bars: [
+      { value: minutesBySubjectType(s, 'study'), color: '#2563eb' },
+      { value: minutesBySubjectType(s, 'test'),  color: '#0d9488' }
+    ]
+  })).filter(r => r.bars.some(b => b.value > 0))
+    .sort((a, b) => (b.bars[0].value + b.bars[1].value) - (a.bars[0].value + a.bars[1].value));
+
+  if(!rows.length){ drawEmpty(canvas, 'هنوز داده‌ای ثبت نشده است'); return; }
+  drawBarChart(canvas, rows);
+}
+
+// نمودار مقایسهٔ برنامه‌ریزی‌شده و واقعی برای ۸ بلوک اخیر
+function renderPlanChart(){
+  const canvas = $('#chartPlan');
+  const logs = data.logs.slice().sort((a, b) => new Date(b.startAt) - new Date(a.startAt)).slice(0, 8);
+  if(!logs.length){ drawEmpty(canvas, 'هنوز داده‌ای ثبت نشده است'); return; }
+  const rows = logs.map(l => ({
+    label: `${l.subject} · ${TYPE_LABEL[l.type]}`,
+    bars: [
+      { value: l.plannedMin != null ? l.plannedMin : 0, color: '#cbd5e1' },
+      { value: +l.actualMin || 0, color: (l.plannedMin != null && l.actualMin > l.plannedMin) ? '#dc2626' : '#0d9488' }
+    ]
+  }));
+  drawBarChart(canvas, rows);
+}
+
+/* ------------------ رندر: تب لاگ ------------------ */
+function fillSubjectSelect(sel, selected){
+  const cur = (selected != null) ? selected : sel.value;
+  sel.innerHTML = data.subjects.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+  if(cur && data.subjects.includes(cur)) sel.value = cur;
+  else if(data.subjects.length) sel.value = data.subjects[0];
+}
+
+function toggleTestFields(){
+  const type = $('input[name="blockType"]:checked').value;
+  $$('.test-only').forEach(el => el.classList.toggle('hidden', type !== 'test'));
+}
+
+function resetLogForm(){
+  $('#logForm').reset();
+  $('input[name="blockType"][value="study"]').checked = true;
+  $('#fStart').value = toLocalInputValue();
+  toggleTestFields();
+}
+
+// پر کردن فرم لاگ از روی زمان پیشنهادی
+function prefillFromSuggestion(subject, type, min){
+  switchTab('log');
+  $('#fSubject').value = subject;
+  $(`input[name="blockType"][value="${type}"]`).checked = true;
+  toggleTestFields();
+  $('#fPlanned').value = min;
+  $('#fActual').value = '';
+  $('#fActual').focus();
+  showToast('زمان برنامه‌ریزی‌شده از روی پیشنهاد پر شد');
+}
+
+// پر کردن فرم لاگ از روی تایمر
+function prefillLog(patch){
+  switchTab('log');
+  $('#fActual').value = patch.actualMin;
+  $('#fUnfinished').checked = !!patch.unfinished;
+  showToast(patch.unfinished
+    ? 'مدت واقعی ثبت شد و «کار ناتمام» علامت خورد'
+    : 'مدت واقعی در فرم ثبت شد');
+}
+
+function renderLogTab(){
+  fillSubjectSelect($('#fSubject'));
+}
+
+/* ------------------ رندر: درس‌ها ------------------ */
+function renderSubjects(){
+  const box = $('#subjectList');
+  box.innerHTML = '';
+  data.subjects.forEach(s => {
+    const count = data.logs.filter(l => l.subject === s).length;
+    const li = document.createElement('li');
+    li.className = 'subj-item';
+    li.innerHTML = `
+      <span class="subj-name">${esc(s)}</span>
+      <span class="muted small">${faNum(count)} لاگ</span>
+      <button class="btn small" data-act="edit">ویرایش</button>
+      <button class="btn small danger" data-act="del">حذف</button>`;
+    li.querySelector('[data-act="edit"]').onclick = () => startEditSubject(li, s);
+    li.querySelector('[data-act="del"]').onclick  = () => deleteSubject(s);
+    box.appendChild(li);
+  });
+}
+
+// ویرایش درس به‌صورت درون‌خطی
+function startEditSubject(li, oldName){
+  li.innerHTML = '';
+  const input = document.createElement('input');
+  input.className = 'edit-input';
+  input.value = oldName;
+  input.maxLength = 60;
+  const save = document.createElement('button');
+  save.className = 'btn small primary'; save.textContent = 'ذخیره';
+  const cancel = document.createElement('button');
+  cancel.className = 'btn small'; cancel.textContent = 'انصراف';
+  li.append(input, save, cancel);
+
+  const commit = () => {
+    const v = input.value.trim();
+    if(!v){ showToast('نام درس نمی‌تواند خالی باشد'); return; }
+    if(data.subjects.includes(v) && v !== oldName){ showToast('این درس از قبل وجود دارد'); return; }
+    const idx = data.subjects.indexOf(oldName);
+    if(idx > -1) data.subjects[idx] = v;
+    data.logs.forEach(l => { if(l.subject === oldName) l.subject = v; });
+    saveData();
+    renderAll();
+    showToast('درس ویرایش شد');
+  };
+  save.onclick = commit;
+  cancel.onclick = renderSubjects;
+  input.onkeydown = e => {
+    if(e.key === 'Enter'){ e.preventDefault(); commit(); }
+    if(e.key === 'Escape') renderSubjects();
+  };
+  input.focus();
+  input.select();
+}
+
+function deleteSubject(name){
+  const n = data.logs.filter(l => l.subject === name).length;
+  showModal({
+    title: 'حذف درس',
+    body: `درس «${name}» حذف شود؟${n ? ' تعداد ' + faNum(n) + ' لاگ این درس نیز حذف می‌شود.' : ''}`,
+    buttons: [
+      { label: 'حذف نهایی', variant: 'danger', onClick: () => {
+          data.subjects = data.subjects.filter(s => s !== name);
+          data.logs = data.logs.filter(l => l.subject !== name);
+          saveData(); renderAll(); showToast('درس حذف شد');
+        } },
+      { label: 'انصراف' }
+    ]
+  });
+}
+
+/* ------------------ رندر: گزارش هفتگی ------------------ */
+function renderWeekly(){
+  const start = getWeekStart();
+  const now = new Date();
+  $('#weekRange').textContent = 'هفته‌ای که از ' + faDate(start.toISOString(), { dateStyle:'long' }) + ' آغاز شده است';
+
+  const logs = data.logs.filter(l => {
+    const t = new Date(l.startAt);
+    return t >= start && t <= now;
+  });
+  const total = logs.reduce((s, l) => s + (+l.actualMin || 0), 0);
+
+  // زمان به تفکیک درس
+  const perSubj = {};
+  logs.forEach(l => { perSubj[l.subject] = (perSubj[l.subject] || 0) + (+l.actualMin || 0); });
+  const entries = Object.entries(perSubj).sort((a, b) => b[1] - a[1]);
+  const topSubj = entries.length ? entries[0] : null;
+
+  // کم‌بازده‌ترین درس بر اساس میانگین درصد درست تست در این هفته
+  let worst = null;
+  data.subjects.forEach(s => {
+    const t = logs.filter(l => l.subject === s && l.type === 'test' && l.accuracy != null);
+    if(!t.length) return;
+    const avg = t.reduce((a, l) => a + (+l.accuracy || 0), 0) / t.length;
+    if(worst == null || avg < worst.avg) worst = { name: s, avg };
+  });
+
+  const chips = `
+    <div class="chips" style="margin-top:8px">
+      <div class="chip"><div class="k">جمع زمان خالص</div><div class="v">${fmtDuration(total)}</div></div>
+      <div class="chip"><div class="k">تعداد بلوک‌ها</div><div class="v">${faNum(logs.length)}</div></div>
+      <div class="chip"><div class="k">بیشترین زمان‌خور</div><div class="v">${topSubj ? esc(topSubj[0]) + ' · ' + fmtDuration(topSubj[1]) : 'داده کافی نیست'}</div></div>
+      <div class="chip"><div class="k">کم‌بازده‌ترین (تست)</div><div class="v">${worst ? esc(worst.name) + ' · ' + faNum(Math.round(worst.avg)) + '٪' : 'داده کافی نیست'}</div></div>
+    </div>`;
+
+  const maxV = entries.length ? entries[0][1] : 1;
+  const list = entries.length
+    ? entries.map(([name, min]) => `
+        <div class="wrow">
+          <span>${esc(name)}</span>
+          <div class="wbar"><i style="width:${Math.round(min / maxV * 100)}%"></i></div>
+          <span class="wval">${fmtDuration(min)}</span>
+        </div>`).join('')
+    : '<p class="muted">در این هفته بلوکی ثبت نشده است.</p>';
+
+  $('#weeklyBody').innerHTML = chips + '<h3 class="sub-title">زمان هر درس در این هفته</h3>' + list;
+}
+
+/* ------------------ رندر: پشتیبان‌گیری ------------------ */
+function renderBackup(){
+  $('#backupInfo').textContent =
+    `درس‌ها: ${faNum(data.subjects.length)} · لاگ‌ها: ${faNum(data.logs.length)} · نسخهٔ ساختار داده: ${faNum(data.version)}`;
+}
+
+/* ------------------ تایمر ------------------ */
+const timer = {
+  running: false,
+  startedAt: null,
+  endAt: null,
+  remainingSec: TIMER_MINUTES * 60,
+  tickId: null,
+  beepCtx: null
+};
+
+// ساخت AudioContext در رویداد کاربر (برای پخش صدای هشدار)
+function ensureAudio(){
+  try{
+    if(!timer.beepCtx) timer.beepCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if(timer.beepCtx.state === 'suspended') timer.beepCtx.resume();
+  }catch(e){ /* پخش صدا اختیاری است */ }
+}
+
+// صدای هشدار پایان بلوک (دو بوق)
+function beep(){
+  try{
+    ensureAudio();
+    if(!timer.beepCtx) return;
+    const ctx = timer.beepCtx;
+    [0, 0.25].forEach(delay => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.connect(g); g.connect(ctx.destination);
+      o.frequency.value = 880;
+      const t0 = ctx.currentTime + delay;
+      g.gain.setValueAtTime(0.001, t0);
+      g.gain.exponentialRampToValueAtTime(0.25, t0 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.22);
+      o.start(t0); o.stop(t0 + 0.25);
+    });
+  }catch(e){ /* نادیده گرفته می‌شود */ }
+}
+
+function startTimer(){
+  if(timer.running) return;
+  ensureAudio();
+  timer.running = true;
+  timer.remainingSec = TIMER_MINUTES * 60;
+  timer.startedAt = Date.now();
+  timer.endAt = timer.startedAt + TIMER_MINUTES * 60 * 1000;
+  timer.tickId = setInterval(tickTimer, 250);
+  updateTimerUI();
+}
+
+function tickTimer(){
+  const remain = Math.max(0, Math.round((timer.endAt - Date.now()) / 1000));
+  timer.remainingSec = remain;
+  updateTimerUI();
+  if(remain <= 0) finishTimer(true); // پایان خودکار در ۶۰ دقیقه
+}
+
+function stopTimer(){
+  timer.running = false;
+  if(timer.tickId){ clearInterval(timer.tickId); timer.tickId = null; }
+}
+
+// پایان بلوک: هشدار + قطع بلوک + پرسش دربارهٔ کار ناتمام
+function finishTimer(auto){
+  stopTimer();
+  const elapsedSec = Math.max(1, Math.round((Date.now() - timer.startedAt) / 1000));
+  const elapsedMin = Math.max(1, Math.round(elapsedSec / 60));
+  timer.remainingSec = auto ? 0 : elapsedSec; // نمایش ۰۰:۰۰ در پایان خودکار
+  beep();
+  updateTimerUI();
+  showModal({
+    title: auto ? '⏰ زمان بلوک تمام شد' : 'پایان بلوک',
+    body: auto
+      ? `۶۰ دقیقه کامل شد و بلوک قطع شد. مدت واقعی: ${faNum(elapsedMin)} دقیقه. آیا کار ناتمام ماند؟`
+      : `بلوک قطع شد. مدت واقعی: ${faNum(elapsedMin)} دقیقه. آیا کار ناتمام ماند؟`,
+    buttons: [
+      { label: 'کار ناتمام ماند — ثبت در فرم', onClick: () => prefillLog({ actualMin: elapsedMin, unfinished: true }) },
+      { label: 'کار تمام شد — ثبت در فرم', onClick: () => prefillLog({ actualMin: elapsedMin, unfinished: false }) },
+      { label: 'فقط بستن', variant: 'ghost' }
+    ]
+  });
+}
+
+function resetTimer(){
+  stopTimer();
+  timer.remainingSec = TIMER_MINUTES * 60;
+  timer.startedAt = null;
+  timer.endAt = null;
+  updateTimerUI();
+}
+
+function updateTimerUI(){
+  const total = TIMER_MINUTES * 60;
+  const remain = Math.max(0, timer.remainingSec);
+  const mm = String(Math.floor(remain / 60)).padStart(2, '0');
+  const ss = String(remain % 60).padStart(2, '0');
+  $('#timerDisplay').textContent = faDigits(mm + ':' + ss);
+  $('#timerBar').style.width = (total ? ((total - remain) / total * 100) : 0) + '%';
+  $('#btnTimerStart').disabled = timer.running;
+  $('#btnTimerFinish').disabled = !timer.running;
+  $('#timerStatus').textContent = timer.running
+    ? 'بلوک در حال اجراست…'
+    : (remain === 0 ? 'بلوک قطع شد' : 'آمادهٔ شروع');
+}
+
+/* ------------------ مودال و توست ------------------ */
+let toastTimer = null;
+function showToast(msg){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+function showModal({ title, body, buttons }){
+  $('#modalTitle').textContent = title;
+  $('#modalBody').textContent = body;
+  const box = $('#modalButtons');
+  box.innerHTML = '';
+  (buttons || [{ label: 'بستن' }]).forEach(b => {
+    const btn = document.createElement('button');
+    btn.className = 'btn ' + (b.variant || 'ghost');
+    btn.textContent = b.label;
+    btn.onclick = () => { closeModal(); if(b.onClick) b.onClick(); };
+    box.appendChild(btn);
+  });
+  $('#modalOverlay').classList.add('open');
+}
+
+function closeModal(){
+  $('#modalOverlay').classList.remove('open');
+}
+
+/* ------------------ ناوبری و رندر مجدد ------------------ */
+function renderCurrent(){
+  if(activeTab === 'dashboard') renderDashboard();
+  else if(activeTab === 'log') renderLogTab();
+  else if(activeTab === 'subjects') renderSubjects();
+  else if(activeTab === 'weekly') renderWeekly();
+  else if(activeTab === 'backup') renderBackup();
+}
+
+function renderAll(){
+  renderCurrent();
+}
+
+function switchTab(name){
+  activeTab = name;
+  $$('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  $$('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
+  renderCurrent();
+  window.scrollTo({ top: 0 });
+}
+
+/* ------------------ رویدادها ------------------ */
+function bindEvents(){
+  // تب‌ها
+  $$('.tab').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+
+  // فرم لاگ
+  $('#logForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const subject = $('#fSubject').value;
+    const type = $('input[name="blockType"]:checked').value;
+    const actualMin = Math.round(+$('#fActual').value);
+    const plannedMin = $('#fPlanned').value === '' ? null : Math.round(+$('#fPlanned').value);
+    const startAt = $('#fStart').value ? new Date($('#fStart').value).toISOString() : new Date().toISOString();
+    const testCount = $('#fTestCount').value === '' ? null : +$('#fTestCount').value;
+    const accuracy = $('#fAccuracy').value === '' ? null : +$('#fAccuracy').value;
+
+    if(!subject){ showToast('درس را انتخاب کنید'); return; }
+    if(!(actualMin > 0)){ showToast('مدت واقعی باید بیشتر از صفر باشد'); return; }
+    if(plannedMin != null && plannedMin < 0){ showToast('زمان برنامه‌ریزی‌شده نامعتبر است'); return; }
+    if(accuracy != null && (accuracy < 0 || accuracy > 100)){ showToast('درصد درست باید بین ۰ تا ۱۰۰ باشد'); return; }
+
+    const log = {
+      id: uid(),
+      subject: subject,
+      type: type,
+      actualMin: actualMin,
+      plannedMin: plannedMin,
+      output: $('#fOutput').value.trim(),
+      startAt: startAt,
+      note: $('#fNote').value.trim(),
+      unfinished: $('#fUnfinished').checked,
+      createdAt: new Date().toISOString()
+    };
+    if(type === 'test'){ log.testCount = testCount; log.accuracy = accuracy; }
+
+    data.logs.push(log);
+    saveData();
+    resetLogForm();
+    renderAll();
+    showToast('لاگ ثبت شد');
+  });
+
+  // نمایش/پنهان کردن فیلدهای مخصوص تست
+  $$('input[name="blockType"]').forEach(r => r.addEventListener('change', toggleTestFields));
+
+  // حذف لاگ از جدول (تفویض رویداد)
+  $('#logTableBody').addEventListener('click', e => {
+    const b = e.target.closest('[data-del]');
+    if(b) deleteLog(b.dataset.del);
+  });
+
+  // مدیریت درس‌ها
+  $('#subjectForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = $('#newSubject').value.trim();
+    if(!v) return;
+    if(data.subjects.includes(v)){ showToast('این درس از قبل وجود دارد'); return; }
+    data.subjects.push(v);
+    saveData();
+    e.target.reset();
+    renderAll();
+    showToast('درس افزوده شد');
+  });
+
+  // تایمر
+  $('#btnTimerStart').onclick = startTimer;
+  $('#btnTimerFinish').onclick = () => { if(timer.running) finishTimer(false); };
+  $('#btnTimerReset').onclick = resetTimer;
+
+  // پشتیبان‌گیری
+  $('#btnExport').onclick = exportJSON;
+  $('#fileImport').addEventListener('change', e => {
+    if(e.target.files && e.target.files[0]) importJSON(e.target.files[0]);
+    e.target.value = ''; // اجازهٔ انتخاب مجدد همان فایل
+  });
+
+  // مودال
+  $('#modalOverlay').addEventListener('click', e => { if(e.target.id === 'modalOverlay') closeModal(); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+
+  // رندر مجدد نمودارها پس از تغییر اندازهٔ پنجره
+  // رندر مجدد نمودارها پس از تغییر اندازهٔ پنجره
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(renderCurrent, 150);
+  });
+}
+
+function deleteLog(id){
+  showModal({
+    title: 'حذف لاگ',
+    body: 'این لاگ حذف شود؟',
+    buttons: [
+      { label: 'حذف', variant: 'danger', onClick: () => {
+          data.logs = data.logs.filter(l => l.id !== id);
+          saveData(); renderAll(); showToast('لاگ حذف شد');
+        } },
+      { label: 'انصراف' }
+    ]
+  });
+}
+
+/* ------------------ ورودی و خروجی JSON ------------------ */
+function exportJSON(){
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'zaman-yar-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  showToast('خروجی JSON دریافت شد');
+}
+
+function importJSON(file){
+  const reader = new FileReader();
+  reader.onload = () => {
+    try{
+      const d = JSON.parse(reader.result);
+      if(!d || d.version !== DATA_VERSION || !Array.isArray(d.subjects) || !Array.isArray(d.logs)){
+        throw new Error('bad-structure');
+      }
+      showModal({
+        title: 'ورود داده',
+        body: 'داده‌های فعلی با محتوای این فایل جایگزین شود؟',
+        buttons: [
+          { label: 'جایگزینی و ادامه', onClick: () => {
+              data = d;
+              saveData();
+              renderAll();
+              showToast('ورودی با موفقیت انجام شد');
+            } },
+          { label: 'انصراف', variant: 'ghost' }
+        ]
+      });
+    }catch(e){
+      showToast('فایل نامعتبر است یا نسخهٔ ساختار هم‌خوان نیست');
+    }
+  };
+  reader.readAsText(file);
+}
+
+/* ------------------ شروع برنامه ------------------ */
+function init(){
+  resetLogForm();                 // مقدار پیش‌فرض فرم (نوع مطالعه، زمان حال)
+  fillSubjectSelect($('#fSubject'));
+  switchTab('dashboard');
+  bindEvents();
+  updateTimerUI();
+}
+
+init();
+</script>
+</body>
+</html>
